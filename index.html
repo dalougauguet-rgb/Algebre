@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algèbre S2 — Révision</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blush: #f2c4ce;
+  --rose: #e8929f;
+  --deep: #c45c72;
+  --petal: #fce8ec;
+  --cream: #fdf7f4;
+  --sand: #f5ede8;
+  --bark: #8b5e6a;
+  --ink: #2a1a1f;
+  --mist: #b89aa3;
+  --white: #ffffff;
+  --border: #ecd4da;
+  --gold: #c9a96e;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–cream);
+color: var(–ink);
+font-family: ‘Montserrat’, sans-serif;
+font-weight: 300;
+min-height: 100vh;
+overflow-x: hidden;
+cursor: default;
+}
+
+/* ── BACKGROUND TEXTURE ── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+radial-gradient(ellipse 80% 60% at 10% 20%, rgba(242,196,206,0.25) 0%, transparent 60%),
+radial-gradient(ellipse 60% 80% at 90% 80%, rgba(232,146,159,0.15) 0%, transparent 55%),
+radial-gradient(ellipse 40% 40% at 50% 50%, rgba(252,232,236,0.3) 0%, transparent 70%);
+pointer-events: none;
+z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+position: sticky;
+top: 0;
+z-index: 200;
+background: rgba(253,247,244,0.88);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid var(–border);
+display: flex;
+align-items: center;
+padding: 0 40px;
+height: 60px;
+gap: 4px;
+}
+
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.1rem;
+font-weight: 600;
+letter-spacing: 3px;
+color: var(–deep);
+text-transform: uppercase;
+margin-right: auto;
+font-style: italic;
+}
+
+.nav-pill {
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: var(–bark);
+padding: 7px 16px;
+border-radius: 20px;
+cursor: pointer;
+transition: all 0.25s;
+border: 1px solid transparent;
+background: none;
+}
+.nav-pill:hover { background: var(–petal); border-color: var(–blush); }
+.nav-pill.active { background: var(–deep); color: var(–white); border-color: var(–deep); }
+
+/* ── HERO ── */
+.hero {
+position: relative;
+z-index: 1;
+padding: 80px 60px 60px;
+max-width: 1100px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr auto;
+align-items: end;
+gap: 40px;
+}
+
+.hero-eyebrow {
+font-size: 10px;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(–rose);
+font-weight: 600;
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.hero-eyebrow::before {
+content: ‘’;
+width: 30px;
+height: 1px;
+background: var(–rose);
+}
+
+.hero h1 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.8rem, 7vw, 5.5rem);
+font-weight: 300;
+line-height: 1.05;
+color: var(–ink);
+letter-spacing: -1px;
+margin-bottom: 20px;
+}
+.hero h1 em {
+font-style: italic;
+color: var(–deep);
+}
+
+.hero p {
+font-size: 0.82rem;
+color: var(–mist);
+line-height: 1.8;
+max-width: 420px;
+}
+
+.hero-badge {
+background: var(–deep);
+color: var(–white);
+padding: 20px 24px;
+border-radius: 16px;
+text-align: center;
+flex-shrink: 0;
+}
+.hero-badge .num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 3rem;
+font-weight: 300;
+line-height: 1;
+display: block;
+}
+.hero-badge .label {
+font-size: 9px;
+letter-spacing: 2px;
+text-transform: uppercase;
+opacity: 0.8;
+margin-top: 4px;
+display: block;
+}
+
+/* ── CHAPTERS BAR ── */
+.chapters {
+position: relative;
+z-index: 1;
+max-width: 1100px;
+margin: 0 auto 40px;
+padding: 0 60px;
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.chap-btn {
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: var(–bark);
+padding: 10px 20px;
+border-radius: 4px;
+border: 1px solid var(–border);
+background: var(–white);
+cursor: pointer;
+transition: all 0.2s;
+}
+.chap-btn:hover { border-color: var(–rose); color: var(–deep); }
+.chap-btn.active { background: var(–blush); border-color: var(–rose); color: var(–deep); }
+
+/* ── MAIN ── */
+main {
+position: relative;
+z-index: 1;
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 60px 100px;
+}
+
+.section { display: none; }
+.section.active { display: block; animation: fadeUp 0.4s ease; }
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CARDS ── */
+.card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 36px 40px;
+margin-bottom: 20px;
+position: relative;
+overflow: hidden;
+transition: box-shadow 0.3s;
+}
+.card:hover { box-shadow: 0 8px 40px rgba(196,92,114,0.1); }
+
+.card-accent {
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+background: linear-gradient(90deg, var(–rose), var(–blush));
+}
+.card-accent.gold { background: linear-gradient(90deg, var(–gold), #e8d5a8); }
+.card-accent.mist { background: linear-gradient(90deg, var(–mist), var(–blush)); }
+
+.card-tag {
+font-size: 9px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–rose);
+font-weight: 600;
+margin-bottom: 12px;
+display: block;
+}
+
+.card h2 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.7rem;
+font-weight: 400;
+color: var(–ink);
+margin-bottom: 20px;
+line-height: 1.2;
+}
+
+.card h3 {
+font-size: 10px;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+font-weight: 600;
+color: var(–deep);
+margin: 24px 0 12px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(–border);
+}
+
+p { font-size: 0.85rem; line-height: 1.9; color: #6a4a52; margin-bottom: 10px; }
+
+/* ── FORMULA ── */
+.formula {
+background: var(–sand);
+border: 1px solid var(–border);
+border-left: 3px solid var(–rose);
+border-radius: 0 10px 10px 0;
+padding: 16px 20px;
+margin: 14px 0;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.8rem;
+color: var(–deep);
+white-space: pre-wrap;
+overflow-x: auto;
+line-height: 1.7;
+}
+.formula.gold { border-left-color: var(–gold); color: #7a5c2e; background: #fdf8f0; }
+.formula.mist { border-left-color: var(–mist); color: var(–bark); }
+
+/* ── STEPS ── */
+.steps { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 12px; }
+.steps li {
+counter-increment: s;
+display: flex;
+gap: 14px;
+align-items: flex-start;
+font-size: 0.85rem;
+line-height: 1.7;
+color: #6a4a52;
+}
+.steps li::before {
+content: counter(s);
+min-width: 26px; height: 26px;
+background: var(–blush);
+color: var(–deep);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 11px;
+font-weight: 700;
+flex-shrink: 0;
+margin-top: 2px;
+font-family: ‘DM Mono’, monospace;
+}
+
+/* ── ALERT ── */
+.alert {
+display: flex;
+gap: 10px;
+padding: 13px 18px;
+border-radius: 10px;
+font-size: 0.82rem;
+line-height: 1.7;
+margin: 12px 0;
+}
+.alert-warn { background: rgba(196,92,114,0.08); border: 1px solid rgba(196,92,114,0.25); color: var(–deep); }
+.alert-ok { background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3); color: #7a5c2e; }
+.alert-info { background: var(–petal); border: 1px solid var(–blush); color: var(–bark); }
+
+/* ── GRID ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media(max-width:700px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+
+/* ── MINI CARD ── */
+.mini {
+background: var(–sand);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 16px 18px;
+}
+.mini .mini-label {
+font-size: 9px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–rose);
+font-weight: 600;
+margin-bottom: 8px;
+}
+.mini p { font-size: 0.8rem; margin: 0; }
+
+/* ── MATRIX TABLE ── */
+.mat-wrap {
+display: inline-flex;
+align-items: center;
+gap: 2px;
+margin: 6px 0;
+}
+.mat-bracket {
+display: flex;
+flex-direction: column;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.5rem;
+color: var(–mist);
+line-height: 1;
+padding: 0 3px;
+align-self: stretch;
+align-items: center;
+justify-content: center;
+}
+.mat-grid {
+display: grid;
+gap: 4px;
+}
+.mat-cell {
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+color: var(–ink);
+padding: 4px 10px;
+text-align: center;
+min-width: 32px;
+background: var(–petal);
+border-radius: 4px;
+}
+.mat-cell.pivot { background: var(–blush); color: var(–deep); font-weight: 700; }
+.mat-cell.zero { color: var(–mist); }
+.mat-cell.neg { color: var(–bark); }
+
+/* ── ACCORDION ── */
+.acc { margin-bottom: 8px; }
+.acc-head {
+background: var(–sand);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 14px 20px;
+cursor: pointer;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 0.83rem;
+font-weight: 600;
+letter-spacing: 0.5px;
+color: var(–bark);
+user-select: none;
+transition: all 0.2s;
+}
+.acc-head:hover { border-color: var(–rose); color: var(–deep); }
+.acc-body {
+display: none;
+padding: 20px;
+background: var(–white);
+border: 1px solid var(–border);
+border-top: none;
+border-radius: 0 0 10px 10px;
+}
+.acc-body.open { display: block; }
+.chevron { transition: transform 0.3s; font-size: 12px; }
+.chevron.open { transform: rotate(180deg); }
+
+/* ── QUIZ ── */
+.quiz-q-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.15rem;
+font-weight: 400;
+margin-bottom: 16px;
+color: var(–ink);
+line-height: 1.5;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.qopt {
+background: var(–sand);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 11px 18px;
+cursor: pointer;
+font-size: 0.82rem;
+color: var(–bark);
+text-align: left;
+transition: all 0.2s;
+font-family: ‘DM Mono’, monospace;
+}
+.qopt:hover:not(:disabled) { border-color: var(–rose); color: var(–deep); background: var(–petal); }
+.qopt.correct { background: rgba(201,169,110,0.15); border-color: var(–gold); color: #7a5c2e; }
+.qopt.wrong { background: rgba(196,92,114,0.1); border-color: var(–rose); color: var(–deep); }
+.qfb {
+display: none;
+margin-top: 12px;
+padding: 13px 16px;
+border-radius: 8px;
+font-size: 0.82rem;
+line-height: 1.7;
+}
+.qfb.show { display: block; }
+.qfb.ok { background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3); color: #7a5c2e; }
+.qfb.ko { background: rgba(196,92,114,0.08); border: 1px solid rgba(196,92,114,0.25); color: var(–deep); }
+
+/* ── SCORE ── */
+.score-strip {
+background: var(–deep);
+color: var(–white);
+border-radius: 14px;
+padding: 20px 28px;
+display: flex;
+align-items: center;
+gap: 20px;
+margin-bottom: 28px;
+}
+.score-strip .s-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.8rem;
+font-weight: 300;
+line-height: 1;
+}
+.score-strip .s-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; }
+
+/* ── DIVIDER ── */
+.divider {
+text-align: center;
+margin: 32px 0 24px;
+position: relative;
+font-size: 9px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–mist);
+font-weight: 600;
+}
+.divider::before, .divider::after {
+content: ‘’;
+position: absolute;
+top: 50%;
+width: calc(50% - 60px);
+height: 1px;
+background: var(–border);
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* ── TRUTH TABLE ── */
+.truth-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.82rem;
+margin: 14px 0;
+}
+.truth-table th {
+background: var(–blush);
+color: var(–deep);
+font-size: 9px;
+letter-spacing: 2px;
+text-transform: uppercase;
+padding: 10px 16px;
+font-weight: 600;
+text-align: left;
+}
+.truth-table td {
+padding: 10px 16px;
+border-bottom: 1px solid var(–border);
+color: #6a4a52;
+font-family: ‘DM Mono’, monospace;
+}
+.truth-table tr:last-child td { border-bottom: none; }
+.truth-table .ok { color: #7a5c2e; font-weight: 500; }
+.truth-table .ko { color: var(–deep); font-weight: 500; }
+
+/* ── FICHE RAPIDE ── */
+.fiche-pill {
+display: inline-block;
+background: var(–blush);
+color: var(–deep);
+border-radius: 20px;
+padding: 4px 14px;
+font-size: 11px;
+font-weight: 600;
+margin: 2px;
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Algèbre S2</span>
+  <button class="nav-pill active" onclick="showTab('cours')">Cours</button>
+  <button class="nav-pill" onclick="showTab('methode')">Méthodes</button>
+  <button class="nav-pill" onclick="showTab('td')">Exercices TD</button>
+  <button class="nav-pill" onclick="showTab('quiz')">Quiz</button>
+  <button class="nav-pill" onclick="showTab('fiches')">Fiches</button>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">L1 Informatique Blois</div>
+    <h1>Révision<br><em>Algèbre</em></h1>
+    <p>Systèmes linéaires · Matrices · Déterminants · Familles libres & génératrices · Bases & dimension</p>
+  </div>
+  <div class="hero-badge">
+    <span class="num">7</span>
+    <span class="label">jours</span>
+  </div>
+</div>
+
+<div class="chapters">
+  <button class="chap-btn active" onclick="filterChap('all')">Tout</button>
+  <button class="chap-btn" onclick="filterChap('systemes')">Systèmes</button>
+  <button class="chap-btn" onclick="filterChap('matrices')">Matrices</button>
+  <button class="chap-btn" onclick="filterChap('det')">Déterminants</button>
+  <button class="chap-btn" onclick="filterChap('familles')">Familles</button>
+  <button class="chap-btn" onclick="filterChap('bases')">Bases</button>
+</div>
+
+<main>
+
+<!-- ══════════════════════ COURS ══════════════════════ -->
+
+<div id="cours" class="section active">
+
+  <div class="card" data-chap="systemes">
+    <div class="card-accent"></div>
+    <span class="card-tag">Chapitre 1</span>
+    <h2>Systèmes Linéaires</h2>
+    <p>Un système linéaire à p inconnues et n équations : trouver tous les (x₁,...,xₚ) qui satisfont simultanément toutes les équations.</p>
+
+```
+<h3>Les 3 cas de résolution</h3>
+<div class="three-col">
+  <div class="mini">
+    <div class="mini-label">❌ Incompatible</div>
+    <p>On obtient une ligne <code>0 = b</code> avec b ≠ 0 — impossible.</p>
+  </div>
+  <div class="mini">
+    <div class="mini-label">✅ Solution unique</div>
+    <p>Aucune variable libre, aucune incompatibilité.</p>
+  </div>
+  <div class="mini">
+    <div class="mini-label">♾ ∞ solutions</div>
+    <p>Des variables libres existent → on paramètre.</p>
+  </div>
+</div>
+
+<h3>Vocabulaire d'un système échelonné</h3>
+<div class="formula">Inconnues principales : celles qui commencent chaque ligne (avec un pivot non nul)
+```
+
+Variables libres    : les autres inconnues — on leur donne des noms (t, s, λ…)
+Relations de compat : lignes “0 = b” — si b ≠ 0 → impossible</div>
+
+  </div>
+
+  <div class="card" data-chap="matrices">
+    <div class="card-accent gold"></div>
+    <span class="card-tag">Chapitre 2</span>
+    <h2>Matrices</h2>
+
+```
+<h3>Opérations de base</h3>
+<div class="two-col">
+  <div>
+    <p><strong>Addition A+B</strong> : même taille, on additionne terme à terme. (commutative, associative)</p>
+    <p><strong>Multiplication λA</strong> : on multiplie chaque coefficient par λ.</p>
+  </div>
+  <div>
+    <p><strong>Produit AB</strong> : (n,p)×(p,s) = (n,s). Le nb de colonnes de A = nb de lignes de B. <em>Non commutatif !</em></p>
+    <p><strong>Transposée Aᵀ</strong> : on retourne la matrice (lignes ↔ colonnes).</p>
+  </div>
+</div>
+
+<h3>Formule du produit</h3>
+<div class="formula gold">C = AB  →  cᵢⱼ = Σₖ aᵢₖ · bₖⱼ
+```
+
+“Ligne i de A”  ×  “Colonne j de B”  =  case (i,j) de C</div>
+
+```
+<h3>Propriétés de la transposition</h3>
+<div class="formula mist">(A+B)ᵀ = Aᵀ + Bᵀ
+```
+
+(λA)ᵀ  = λAᵀ
+(Aᵀ)ᵀ  = A
+(A·C)ᵀ = Cᵀ·Aᵀ   ← ordre inversé !</div>
+
+```
+<h3>Matrices particulières</h3>
+<div class="two-col">
+  <div class="mini">
+    <div class="mini-label">Matrice identité Iₙ</div>
+    <p>Diagonale de 1, reste 0. Élément neutre du produit : IₙA = AIₙ = A.</p>
+  </div>
+  <div class="mini">
+    <div class="mini-label">Matrice symétrique</div>
+    <p>Aᵀ = A. Matrice antisymétrique : Aᵀ = -A (diagonale nulle).</p>
+  </div>
+</div>
+
+<h3>Formule du binôme matriciel</h3>
+<div class="alert alert-warn">⚠️ (A+B)ᵖ = Σ C(p,k) Aᵏ·Bᵖ⁻ᵏ seulement si A·B = B·A (ils commutent) !</div>
+<div class="alert alert-ok">💡 λIₙ commute avec toute matrice : (λIₙ)·A = λA</div>
+```
+
+  </div>
+
+  <div class="card" data-chap="det">
+    <div class="card-accent mist"></div>
+    <span class="card-tag">Chapitre 3</span>
+    <h2>Déterminants</h2>
+
+```
+<h3>Formules</h3>
+<div class="formula">det | a  b |  =  ad − bc
+| c  d |</div>
+<div class="formula">Règle de Sarrus (3×3) :
+```
+
+| a b c |
+| d e f |  =  (aei + bfg + cdh) − (ceg + afh + bdi)
+| g h i |
+
+Diagonales ↘ s’additionnent  (+)
+Diagonales ↗ se soustraient  (−)</div>
+
+```
+<h3>Propriétés essentielles</h3>
+<div class="two-col">
+  <div class="mini"><div class="mini-label">Produit</div><p>det(AB) = det(A)·det(B)</p></div>
+  <div class="mini"><div class="mini-label">Transposée</div><p>det(Aᵀ) = det(A)</p></div>
+  <div class="mini"><div class="mini-label">Triangulaire</div><p>det = produit de la diagonale</p></div>
+  <div class="mini"><div class="mini-label">Puissance</div><p>det(Aᵖ) = (det A)ᵖ</p></div>
+</div>
+<div class="alert alert-warn">⚠️ Échanger 2 lignes (ou 2 colonnes) change le signe du déterminant</div>
+<div class="alert alert-warn">⚠️ Deux lignes proportionnelles → det = 0</div>
+<div class="alert alert-ok">✅ Ajouter à une ligne un multiple d'une autre : det inchangé</div>
+```
+
+  </div>
+
+  <div class="card" data-chap="matrices">
+    <div class="card-accent gold"></div>
+    <span class="card-tag">Chapitre 4</span>
+    <h2>Matrices Inversibles</h2>
+
+```
+<p>A ∈ Mₙ(K) est inversible ⟺ det(A) ≠ 0. L'inverse unique se note A⁻¹.</p>
+
+<div class="two-col" style="margin-top:12px;">
+  <div class="mini">
+    <div class="mini-label">Pour 2×2</div>
+    <div class="formula gold" style="font-size:0.75rem;margin:8px 0 0;">Si A = |a b|, A⁻¹ = 1/(ad-bc) · | d  -b|
+    |c d|                               |-c   a|</div>
+  </div>
+  <div class="mini">
+    <div class="mini-label">Propriétés</div>
+    <p style="font-size:0.8rem;">(AB)⁻¹ = B⁻¹A⁻¹ ← ordre inversé !<br>(Aᵀ)⁻¹ = (A⁻¹)ᵀ<br>(Aᵖ)⁻¹ = (A⁻¹)ᵖ</p>
+  </div>
+</div>
+
+<h3>Astuce polynôme annulateur</h3>
+<div class="formula gold">Si P(A) = 0 (polynôme annulateur), on factorise pour isoler A·(quelque chose) = I
+```
+
+Ex : A² - 3A - 2I = 0  →  A·(A-3I) = 2I  →  A⁻¹ = ½(A-3I)</div>
+
+  </div>
+
+  <div class="card" data-chap="familles">
+    <div class="card-accent"></div>
+    <span class="card-tag">Chapitre 5</span>
+    <h2>Familles Libres & Génératrices</h2>
+
+```
+<div class="two-col">
+  <div>
+    <h3>Famille LIBRE</h3>
+    <div class="formula">α₁u₁ + ... + αₙuₙ = 0
+```
+
+⟹  α₁ = … = αₙ = 0
+
+Aucun vecteur n’est combo
+linéaire des autres.</div>
+</div>
+<div>
+<h3>Famille GÉNÉRATRICE</h3>
+<div class="formula">∀v ∈ E, ∃ scalaires :
+v = α₁u₁ + … + αₙuₙ
+
+La famille “couvre” tout E.</div>
+</div>
+</div>
+
+```
+<h3>Famille liée</h3>
+<p>∃ scalaires non tous nuls avec combinaison linéaire = 0. Équivalent : l'un des vecteurs est combinaison linéaire des autres.</p>
+<div class="alert alert-warn">⚠️ Si la famille contient le vecteur 0 → liée automatiquement</div>
+<div class="alert alert-warn">⚠️ Si card(famille) > dim(E) → liée automatiquement (ex: 4 vecteurs dans ℝ³)</div>
+```
+
+  </div>
+
+  <div class="card" data-chap="bases">
+    <div class="card-accent"></div>
+    <span class="card-tag">Chapitre 6</span>
+    <h2>Bases & Dimension</h2>
+
+```
+<div class="formula" style="font-size:0.9rem;padding:20px;">BASE  =  famille LIBRE  +  famille GÉNÉRATRICE</div>
+
+<h3>Dimension</h3>
+<p>dim(E) = cardinal de n'importe quelle base. Toutes les bases ont le même nombre de vecteurs.</p>
+
+<div class="two-col">
+  <div class="mini"><div class="mini-label">Exemples</div>
+    <p>ℝⁿ → dim = n<br>ℝₙ[X] → dim = n+1<br>ℂ vu ℝ-ev → dim = 2<br>Mₙ,ₚ(K) → dim = n×p</p>
+  </div>
+  <div class="mini"><div class="mini-label">Le raccourci magique</div>
+    <p>Si dim(E) = n et card(famille) = n :<br>Libre ⟺ <strong>Base</strong> ⟺ Génératrice<br><em>Il suffit de vérifier UNE propriété !</em></p>
+  </div>
+</div>
+
+<h3>Théorèmes clés</h3>
+<div class="alert alert-info">📐 <strong>Extraction :</strong> De toute famille génératrice, on peut extraire une base.</div>
+<div class="alert alert-info">📐 <strong>Base incomplète :</strong> Toute famille libre peut être complétée en une base. Si dim=n et p vecteurs libres → ajouter n-p vecteurs de la base canonique.</div>
+```
+
+  </div>
+
+</div>
+
+<!-- ══════════════════════ MÉTHODES ══════════════════════ -->
+
+<div id="methode" class="section">
+
+  <div class="card" data-chap="systemes">
+    <div class="card-accent"></div>
+    <span class="card-tag">Méthode 1</span>
+    <h2>Pivot de Gauss</h2>
+
+```
+<ol class="steps">
+  <li>Écrire la <strong>matrice augmentée</strong> (A|B)</li>
+  <li>Repérer le <strong>pivot</strong> (premier coeff ≠ 0 de la colonne). L'amener en haut par échange si besoin.</li>
+  <li>Éliminer les coefficients <strong>en-dessous</strong> du pivot : Lᵢ ← Lᵢ − (aᵢ/pivot)·L₁</li>
+  <li>Répéter sur le sous-tableau (colonne suivante, lignes suivantes)</li>
+  <li>Vérifier les <strong>relations de compatibilité</strong> (0 = b avec b≠0 → impossible)</li>
+  <li><strong>Remonter</strong> : exprimer les inconnues principales en fonction des libres</li>
+</ol>
+
+<h3>Exemple complet</h3>
+<div class="formula">Système S4 :   x + 2y + 3z = 1   L₁
+          2x + 5y + 8z = 0   L₂
+          3x + 4y + 10z = 1  L₃
+```
+
+Matrice augmentée :
+[ 1  2   3 | 1 ]
+[ 2  5   8 | 0 ]    L₂ ← L₂ - 2L₁  ;  L₃ ← L₃ - 3L₁
+[ 3  4  10 | 1 ]
+
+→ [ 1  2   3 |  1 ]
+[ 0  1   2 | -2 ]    L₃ ← L₃ - 2L₂
+[ 0 -2   1 | -2 ]
+
+→ [ 1  2  3 |  1 ]
+[ 0  1  2 | -2 ]
+[ 0  0  5 | -6 ]
+
+z = -6/5  ;  y = -2 - 2z = -2 + 12/5 = 2/5  ;  x = 1 - 2y - 3z = 1 - 4/5 + 18/5 = 19/5</div>
+
+```
+<h3>Opérations autorisées (ne changent pas les solutions)</h3>
+<div class="formula mist">Lᵢ ↔ Lⱼ          → échange de deux lignes
+```
+
+Lᵢ ← k·Lᵢ         → multiplication par k ≠ 0
+Lᵢ ← Lᵢ + k·Lⱼ    → ajout de k fois une autre ligne</div>
+
+  </div>
+
+  <div class="card" data-chap="familles">
+    <div class="card-accent"></div>
+    <span class="card-tag">Méthode 2</span>
+    <h2>Tester si une famille est libre</h2>
+    <ol class="steps">
+      <li>Poser α₁u₁ + α₂u₂ + ... + αₙuₙ = 0</li>
+      <li>Écrire le <strong>système linéaire homogène</strong> (second membre nul)</li>
+      <li>Résoudre par pivot de Gauss</li>
+      <li>Seule solution = (0,...,0) → <strong>LIBRE ✓</strong></li>
+      <li>Autres solutions (variables libres) → <strong>LIÉE ✗</strong></li>
+    </ol>
+
+```
+<h3>Méthode rapide : via le déterminant</h3>
+<p>Si la famille a exactement n vecteurs dans ℝⁿ → former la matrice avec les vecteurs en colonnes (ou lignes) et calculer le déterminant :</p>
+<div class="formula">det ≠ 0  →  famille LIBRE (et c'est une base de ℝⁿ)
+```
+
+det = 0  →  famille LIÉE</div>
+
+  </div>
+
+  <div class="card" data-chap="familles">
+    <div class="card-accent mist"></div>
+    <span class="card-tag">Méthode 3</span>
+    <h2>Tester si une famille est génératrice de E</h2>
+    <ol class="steps">
+      <li>Prendre un vecteur quelconque v = (x,y,z,...) de E</li>
+      <li>Écrire α₁u₁ + ... + αₙuₙ = v → système linéaire en αᵢ</li>
+      <li>Résoudre par Gauss avec x,y,z comme paramètres du second membre</li>
+      <li>Toujours une solution (quelle que soit la valeur de x,y,z) → <strong>GÉNÉRATRICE ✓</strong></li>
+      <li>Condition de compatibilité imposée (ex: x+y=0 obligatoire) → <strong>PAS génératrice ✗</strong></li>
+    </ol>
+  </div>
+
+  <div class="card" data-chap="bases">
+    <div class="card-accent gold"></div>
+    <span class="card-tag">Méthode 4</span>
+    <h2>Trouver une base</h2>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">Base d'un s.e.v. défini par une équation <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <p>Ex : F = {(x,y,z) ∈ ℝ³ | 2x - y + z = 0}</p>
+    <ol class="steps">
+      <li>Exprimer une variable principale en fonction des libres : y = 2x + z</li>
+      <li>Écrire le vecteur général : (x, 2x+z, z) = x(1,2,0) + z(0,1,1)</li>
+      <li>Les vecteurs (1,2,0) et (0,1,1) forment une base de F</li>
+      <li>dim(F) = nombre de variables libres = 2</li>
+    </ol>
+  </div>
+</div>
+
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">Extraire une base d'une famille génératrice <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <ol class="steps">
+      <li>Mettre les vecteurs en colonnes dans une matrice</li>
+      <li>Appliquer le pivot de Gauss</li>
+      <li>Garder les colonnes qui ont un <strong>pivot</strong> (colonnes principales)</li>
+      <li>Ces vecteurs forment une base du sous-espace engendré</li>
+    </ol>
+  </div>
+</div>
+
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">Compléter une famille libre en une base de ℝⁿ <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <ol class="steps">
+      <li>Partir de la famille libre (u₁,...,uₚ) avec p &lt; n</li>
+      <li>Essayer d'ajouter les vecteurs e₁,e₂,...,eₙ de la base canonique un à un</li>
+      <li>Tester à chaque fois si la nouvelle famille reste libre (déterminant ou Gauss)</li>
+      <li>Continuer jusqu'à avoir n vecteurs → c'est une base !</li>
+    </ol>
+  </div>
+</div>
+
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">Calculer A⁻¹ par pivot de Gauss <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <ol class="steps">
+      <li>Former (A | Iₙ) — matrice augmentée avec l'identité à droite</li>
+      <li>Appliquer le pivot de Gauss jusqu'à obtenir (Iₙ | ?)</li>
+      <li>La partie droite ? est A⁻¹</li>
+      <li>Si la partie gauche ne devient pas Iₙ → A n'est pas inversible</li>
+    </ol>
+    <div class="formula gold" style="font-size:0.78rem;">Exemple 2×2 :
+```
+
+[ 1  3 | 1  0 ]   L₂ ← L₂ + 7L₁
+[-7  5 | 0  1 ]
+→ [ 1   3 | 1    0 ]   L₁ ← L₁ - (3/26)L₂
+[ 0  26 | 7    1 ]
+→ A⁻¹ = (1/26)|  5  -3 |
+|  7   1 |</div>
+</div>
+</div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════════════ EXERCICES TD ══════════════════════ -->
+
+<div id="td" class="section">
+
+  <!-- TD2 SYSTÈMES -->
+
+  <div class="card" data-chap="systemes">
+    <div class="card-accent"></div>
+    <span class="card-tag">TD2 — Exercice 1</span>
+    <h2>Systèmes par pivot de Gauss</h2>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">S1 : 3x+y=5 ; 4x+y=7 <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula">[ 3  1 | 5 ]   L₂ ← L₂ - (4/3)L₁
+```
+
+[ 4  1 | 7 ]
+
+→ [ 3    1   |  5   ]
+[ 0  -1/3  |  1/3 ]   →  y = -1
+
+3x + (-1) = 5  →  x = 2
+
+✅ Solution unique : (x, y) = (2, −1)</div>
+</div>
+</div>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">S4 : système 3×3 <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula">x + 2y + 3z = 1   L₁
+```
+
+2x + 5y + 8z = 0  L₂   ← L₂-2L₁
+3x + 4y + 10z = 1 L₃   ← L₃-3L₁
+
+→ [ 1  2   3 |  1 ]
+[ 0  1   2 | -2 ]   ← L₃+2L₂
+[ 0 -2   1 | -2 ]
+
+→ [ 1  2  3 |  1 ]
+[ 0  1  2 | -2 ]
+[ 0  0  5 | -6 ]
+
+z = -6/5 ;  y = -2 - 2(-6/5) = 2/5 ;  x = 1 - 4/5 + 18/5 = 19/5
+
+✅ Solution unique : (19/5, 2/5, -6/5)</div>
+</div>
+</div>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">S7 : 3 éq., 4 inconnues (variables libres) <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula">3x + 4y + z + 2t = 3   L₁
+```
+
+6x + 8y + 2z + 5t = 7  L₂  ← L₂-2L₁
+9x + 12y + 3z + 10t = 13 L₃ ← L₃-3L₁
+
+→ L₂ : 0 + 0 + 0 + t = 1  →  t = 1
+L₃ : 0 + 0 + 0 + 4t = 4  →  t = 1  ✓ (compatible)
+
+L₁ : 3x + 4y + z = 1  (t=1 → 3x+4y+z+2=3)
+→ z est variable libre, y est variable libre
+
+x = (1 - 4y - z)/3
+
+♾ Infinité de solutions : x = (1-4y-z)/3, t = 1, y et z libres</div>
+</div>
+</div>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">S2 avec paramètre a (Ex. 2) <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula">3x + y = 5
+```
+
+4x + y = 7
+2x + 5y = a
+
+On résout les 2 premières : x=2, y=-1
+On injecte dans la 3ème : 2(2) + 5(-1) = 4 - 5 = -1
+
+✅ Si a = −1 → compatible, solution unique (2, -1)
+❌ Si a ≠ −1 → incompatible</div>
+</div>
+</div>
+
+  </div>
+
+  <!-- TD2 MATRICES -->
+
+  <div class="card" data-chap="matrices">
+    <div class="card-accent gold"></div>
+    <span class="card-tag">TD2 — Exercice 3</span>
+    <h2>Produits matriciels</h2>
+
+```
+<p>A ∈ M₂,₃ ; B ∈ M₃,₃ ; C ∈ M₃,₂ ; D ∈ M₂,₂</p>
+<div class="formula gold">Quels produits existent ? (n,p)×(p,s) = (n,s)
+```
+
+AB  : (2,3)×(3,3) = (2,3) ✅
+BA  : (3,3)×(2,3) ✗  (3≠2)
+AC  : (2,3)×(3,2) = (2,2) ✅
+CA  : (3,2)×(2,3) = (3,3) ✅
+AD  : (2,3)×(2,2) ✗
+DA  : (2,2)×(2,3) = (2,3) ✅
+BC  : (3,3)×(3,2) = (3,2) ✅
+CB  : (3,2)×(3,3) ✗
+BD  : (3,3)×(2,2) ✗
+DB  : (2,2)×(3,3) ✗
+CD  : (3,2)×(2,2) = (3,2) ✅
+DC  : (2,2)×(3,2) ✗</div>
+
+```
+<h3>Calcul de AB</h3>
+<div class="formula gold">A = | 1  1  3|    B = |2  1  4|
+|-1  3  2|        |0 -1  2|
+                  |2  0  1|
+```
+
+AB[1,1] = 1×2 + 1×0 + 3×2 = 8
+AB[1,2] = 1×1 + 1×(-1) + 3×0 = 0
+AB[1,3] = 1×4 + 1×2 + 3×1 = 9
+AB[2,1] = -1×2 + 3×0 + 2×2 = 2
+AB[2,2] = -1×1 + 3×(-1) + 2×0 = -4
+AB[2,3] = -1×4 + 3×2 + 2×1 = 4
+
+AB = | 8   0  9|
+| 2  -4  4|</div>
+
+  </div>
+
+  <div class="card" data-chap="matrices">
+    <div class="card-accent gold"></div>
+    <span class="card-tag">TD2 — Exercice 6 & 7</span>
+    <h2>Matrices inversibles</h2>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">Inverse de A = |1 3 / -7 5| <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula gold">det(A) = 1×5 - 3×(-7) = 5 + 21 = 26  ≠ 0  → inversible ✅
+```
+
+A⁻¹ = (1/26) | 5  -3|
+| 7   1|</div>
+</div>
+</div>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">Exercice 7 : A² + A et A⁻¹ par polynôme annulateur <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula gold">A = |-1  1  1|
+| 1 -1  1|
+| 1  1 -1|
+```
+
+A² = A·A  (calculer terme à terme…)
+
+A²[1,1] = (-1)²+1·1+1·1 = 1+1+1 = 3
+A²[1,2] = (-1)(1)+(1)(-1)+(1)(1) = -1-1+1 = -1
+(etc.)
+
+Résultat : A² = |3 -1 -1|
+|-1  3 -1|
+|-1 -1  3|
+
+A² + A = (A²+A)   →  calculer chaque case
+→ A² + A = 2|1 0 0| = 2I₃
+|0 1 0|
+|0 0 1|
+
+Donc A(A+I) = 2I  →  A · ½(A+I) = I
+→  A⁻¹ = ½(A+I) = ½|-1+1  1   1 | = |0    1/2  1/2|
+| 1   -1+1  1|   |1/2   0   1/2|
+| 1    1  -1+1|  |1/2  1/2   0 |</div>
+</div>
+</div>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">Exercice 8 : Puissances de A = |2 3 / 0 0| <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula gold">A = |2  3|   A² = A·A = |4  6| = 2A
+|0  0|               |0  0|
+```
+
+A² = 2A  →  A³ = A²·A = 2A·A = 2A² = 4A  →  Aⁿ = 2ⁿ⁻¹·A pour n ≥ 1
+
+Aⁿ = |2ⁿ   3·2ⁿ⁻¹|    (et A⁰ = I₂)
+| 0      0   |</div>
+</div>
+</div>
+
+  </div>
+
+  <!-- TD2 DÉTERMINANTS -->
+
+  <div class="card" data-chap="det">
+    <div class="card-accent mist"></div>
+    <span class="card-tag">TD2 — Exercice 11</span>
+    <h2>Calcul de déterminants</h2>
+
+```
+<div class="formula mist">Δ₁ = |1 -1| = 1×4 - (-1)×3 = 4 + 3 = 7
+ |3  4|
+```
+
+Δ₂ = |1 2 3|   (triangulaire supérieure)
+|0 4 5|  = 1 × 4 × 6 = 24   ← produit de la diagonale
+|0 0 6|
+
+Δ₃ = |1  0  2|   développement par rapport à la 2ème colonne (beaucoup de 0)
+|2  4 -1|   = -0·… + 4·|1  2| - 0·…
+|-2  0  2|              |-2  2|
+= 4·(1×2 - 2×(-2)) = 4·(2+4) = 24
+
+Δ₄ = |1  2   3|   L₃ ← L₃ + L₁
+|0  0   3|
+|-1  2  -7|
+→   |1  2  3|
+|0  0  3|
+|0  4 -4|
+
+développer col 1 : = 1·|0  3| = 1·(0×(-4) - 3×4) = -12
+|4 -4|
+
+Δ₅ = |1  4  4|   Sarrus : 1×5×9 + 4×6×0 + 4×2×8 - 4×5×0 - 1×6×8 - 4×2×9
+|2  5  6|   = 45 + 0 + 64 - 0 - 48 - 72 = -11
+|0  8  9|</div>
+
+  </div>
+
+  <!-- TD3 FAMILLES -->
+
+  <div class="card" data-chap="familles">
+    <div class="card-accent"></div>
+    <span class="card-tag">TD3 — Exercice 9</span>
+    <h2>Familles libres ou liées dans ℝ³</h2>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">1. (u₁,u₂) avec u₁=(1,0,1), u₂=(1,1,1) <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula">α·(1,0,1) + β·(1,1,1) = (0,0,0)
+```
+
+α+β = 0
+β = 0
+α+β = 0
+
+→ β = 0  →  α = 0   ✅ LIBRE</div>
+</div>
+</div>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">2. (u₁,u₂,u₃) avec u₁=(1,0,0), u₂=(1,1,0), u₃=(1,1,1) <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula">Matrice :
+```
+
+|1  1  1|   det = 1×(1×1-0×1) - 1×(1×1-0×1) + 1×(1×0-1×1)
+|0  1  1|       = 1 - 1 + (-1) = …
+|0  0  1|
+
+C’est triangulaire → det = 1×1×1 = 1 ≠ 0   ✅ LIBRE</div>
+</div>
+</div>
+
+```
+<div class="acc">
+  <div class="acc-head" onclick="toggleAcc(this)">5. (u₁,u₂,u₃) avec u₁=(1,2,3), u₂=(-2,3,1), u₃=(0,7,7) <span class="chevron">▼</span></div>
+  <div class="acc-body">
+    <div class="formula">det |1  -2  0|   L₂ ← L₂+2L₁ ; L₃ ← L₃ (vérifier si u₃ = u₁+u₂)
+|2   3  7|
+|3   1  7|
+```
+
+u₁ + u₂ = (1-2, 2+3, 3+1) = (-1, 5, 4)  ≠ u₃
+
+Calculer det par Sarrus ou Gauss :
+→ det = 1(3×7-7×1) - (-2)(2×7-7×3) + 0
+= 1(21-7) + 2(14-21)
+= 14 + 2(-7) = 14 - 14 = 0
+
+✗ LIÉE — Relation linéaire : chercher α,β,γ non nuls…
+→ 2u₁ + u₂ - u₃ = (2-2+0, 4+3-7, 6+1-7) = (0,0,0) ✅</div>
+</div>
+</div>
+
+  </div>
+
+  <!-- TD3 BASES -->
+
+  <div class="card" data-chap="bases">
+    <div class="card-accent"></div>
+    <span class="card-tag">TD3 — Exercice 14</span>
+    <h2>Base de e₁=(1,1,1), e₂=(1,1,0), e₃=(0,1,1)</h2>
+
+```
+<div class="formula">On vérifie que (e₁,e₂,e₃) est une base de ℝ³ (3 vecteurs dans dim 3 → tester libre OU génératrice)
+```
+
+Matrice avec vecteurs en colonnes :
+|1  1  0|
+|1  1  1|
+|1  0  1|
+
+det = 1(1×1-1×0) - 1(1×1-1×1) + 0
+= 1(1) - 1(0) = 1 ≠ 0
+
+✅ det ≠ 0 → famille LIBRE → c’est une BASE de ℝ³</div>
+
+  </div>
+
+  <div class="card" data-chap="bases">
+    <div class="card-accent"></div>
+    <span class="card-tag">TD3 — Exercice 16</span>
+    <h2>Base du s.e.v. F = {2x−y+z=0} dans ℝ³</h2>
+
+```
+<div class="formula">F = {(x,y,z) ∈ ℝ³ | 2x - y + z = 0}
+```
+
+On exprime y : y = 2x + z
+
+Vecteur général : (x, 2x+z, z) = x(1,2,0) + z(0,1,1)
+
+La famille (v₁,v₂) = ((1,2,0), (0,1,1)) est une base de F.
+dim(F) = 2
+
+Vérification : F est famille génératrice de F ✅
+F est libre (det |1 0| = 1 ≠ 0) ✅
+|2 1|</div>
+
+```
+<h3>Montrer que ℱ = (v₁,v₂,v₃,v₄) est génératrice de F</h3>
+<div class="formula" style="font-size:0.78rem;">v₁=(2,1,-3), v₂=(2,3,-1), v₃=(-1,2,4), v₄=(1,1,-1)
+```
+
+Tous ∈ F ? 2(2)-1+(-3)=4-1-3=0 ✅ ; 2(2)-3+(-1)=0 ✅ ; 2(-1)-2+4=0 ✅ ; 2(1)-1+(-1)=0 ✅
+
+Pour montrer génératrice de F : prendre (x,2x+z,z) ∈ F et exprimer comme combi de v₁,…,v₄.
+→ Un système qui a toujours des solutions suffit.</div>
+
+  </div>
+
+  <div class="card" data-chap="bases">
+    <div class="card-accent gold"></div>
+    <span class="card-tag">TD3 — Exercice 17</span>
+    <h2>Pour quelles valeurs de t ∈ ℝ, (v₁,v₂,v₃) est une base de ℝ³ ?</h2>
+    <div class="formula gold">v₁=(1,1,4), v₂=(1,3,t), v₃=(1,1,t)
+
+3 vecteurs dans ℝ³ → tester det ≠ 0
+
+det = |1  1  1|
+|1  3  1|
+|4  t  t|
+
+développer par rapport à la 1ère colonne :
+= 1·|3  1| - 1·|1  1| + 4·|1  1|
+|t  t|     |t  t|     |3  1|
+
+= 1(3t-t) - 1(t-t) + 4(1-3)
+= 2t - 0 + 4(-2)
+= 2t - 8
+
+det ≠ 0  ⟺  2t - 8 ≠ 0  ⟺  t ≠ 4
+
+✅ (v₁,v₂,v₃) est une base de ℝ³ pour tout t ≠ 4</div>
+
+  </div>
+
+  <div class="card" data-chap="familles">
+    <div class="card-accent mist"></div>
+    <span class="card-tag">TD3 — Exercice 20 (Vrai ou Faux)</span>
+    <h2>Assertions à connaître</h2>
+
+```
+<table class="truth-table">
+  <thead><tr><th>Assertion</th><th>Verdict</th><th>Raison</th></tr></thead>
+  <tbody>
+    <tr><td>p ≥ n vecteurs dans dim n → génératrice</td><td class="ko">FAUX</td><td>Ex: (0,...,0) répété n fois ≥ n mais pas génératrice</td></tr>
+    <tr><td>p > n vecteurs dans dim n → liée</td><td class="ok">VRAI</td><td>Une famille libre a au plus n éléments</td></tr>
+    <tr><td>p &lt; n vecteurs dans dim n → libre</td><td class="ko">FAUX</td><td>Ex: vecteur nul dans la famille → liée</td></tr>
+    <tr><td>famille génératrice de p ≤ n éléments → libre</td><td class="ko">FAUX</td><td>Une famille génératrice a au moins n éléments → p=n → base si génératrice de n élts</td></tr>
+    <tr><td>p ≠ n vecteurs dans dim n → pas une base</td><td class="ok">VRAI</td><td>Toutes les bases ont exactement n éléments</td></tr>
+    <tr><td>famille libre à p élts → compléter par n-p élts d'une base de E</td><td class="ok">VRAI</td><td>Théorème de la base incomplète</td></tr>
+  </tbody>
+</table>
+```
+
+  </div>
+
+</div>
+
+<!-- ══════════════════════ QUIZ ══════════════════════ -->
+
+<div id="quiz" class="section">
+
+  <div class="score-strip">
+    <div>
+      <div class="s-label">Score</div>
+      <div class="s-num"><span id="qok">0</span>/<span id="qtot">0</span></div>
+    </div>
+    <div style="font-size:0.8rem;opacity:0.7;line-height:1.6;">Clique sur une réponse<br>pour voir l'explication.</div>
+  </div>
+
+  <!-- Q1 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent"></div>
+    <div class="quiz-q-text">1. Le produit AB existe si…</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r1')">A et B sont carrées</button>
+      <button class="qopt" onclick="qa(this,true,'r1')">Le nombre de colonnes de A = le nombre de lignes de B</button>
+      <button class="qopt" onclick="qa(this,false,'r1')">A et B ont le même format</button>
+      <button class="qopt" onclick="qa(this,false,'r1')">det(A) ≠ 0</button>
+    </div>
+    <div class="qfb" id="r1">✅ Si A ∈ Mₙ,ₚ et B ∈ Mₚ,ₛ → AB ∈ Mₙ,ₛ. Le "p" doit correspondre des deux côtés. Le résultat est une matrice n×s.</div>
+  </div>
+
+  <!-- Q2 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent gold"></div>
+    <div class="quiz-q-text">2. det|2 1 / 4 3| = ?</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r2')">10</button>
+      <button class="qopt" onclick="qa(this,true,'r2')">2</button>
+      <button class="qopt" onclick="qa(this,false,'r2')">-2</button>
+      <button class="qopt" onclick="qa(this,false,'r2')">14</button>
+    </div>
+    <div class="qfb" id="r2">✅ det = 2×3 - 1×4 = 6 - 4 = 2. Formule : ad - bc.</div>
+  </div>
+
+  <!-- Q3 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent mist"></div>
+    <div class="quiz-q-text">3. (AB)⁻¹ = ?</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r3')">A⁻¹·B⁻¹</button>
+      <button class="qopt" onclick="qa(this,true,'r3')">B⁻¹·A⁻¹</button>
+      <button class="qopt" onclick="qa(this,false,'r3')">(A·B)ᵀ</button>
+      <button class="qopt" onclick="qa(this,false,'r3')">1/(det A · det B) · Iₙ</button>
+    </div>
+    <div class="qfb" id="r3">✅ L'ordre s'inverse : (AB)⁻¹ = B⁻¹A⁻¹. Même chose pour la transposée : (AB)ᵀ = BᵀAᵀ.</div>
+  </div>
+
+  <!-- Q4 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent"></div>
+    <div class="quiz-q-text">4. Dans ℝ⁴, une famille de 5 vecteurs est forcément…</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r4')">Une base</button>
+      <button class="qopt" onclick="qa(this,true,'r4')">Liée</button>
+      <button class="qopt" onclick="qa(this,false,'r4')">Libre</button>
+      <button class="qopt" onclick="qa(this,false,'r4')">Génératrice</button>
+    </div>
+    <div class="qfb" id="r4">✅ Une famille libre a au plus dim(E) éléments. dim(ℝ⁴) = 4, donc 5 vecteurs → forcément liée.</div>
+  </div>
+
+  <!-- Q5 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent gold"></div>
+    <div class="quiz-q-text">5. La matrice triangulaire |2 5 / 0 3| a pour déterminant…</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r5')">-6</button>
+      <button class="qopt" onclick="qa(this,false,'r5')">10</button>
+      <button class="qopt" onclick="qa(this,true,'r5')">6</button>
+      <button class="qopt" onclick="qa(this,false,'r5')">0</button>
+    </div>
+    <div class="qfb" id="r5">✅ Pour une matrice triangulaire, det = produit de la diagonale = 2×3 = 6. La valeur 5 en haut à droite n'intervient pas !</div>
+  </div>
+
+  <!-- Q6 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent"></div>
+    <div class="quiz-q-text">6. dim(ℝ₃[X]) = ? (polynômes de degré ≤ 3)</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r6')">3</button>
+      <button class="qopt" onclick="qa(this,true,'r6')">4</button>
+      <button class="qopt" onclick="qa(this,false,'r6')">∞</button>
+      <button class="qopt" onclick="qa(this,false,'r6')">2</button>
+    </div>
+    <div class="qfb" id="r6">✅ Base canonique : (1, X, X², X³) → 4 vecteurs → dim = 4. En général, ℝₙ[X] a dimension n+1.</div>
+  </div>
+
+  <!-- Q7 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent mist"></div>
+    <div class="quiz-q-text">7. F = {(x,y,z) ∈ ℝ³ | x + y + z = 0} a pour dimension…</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r7')">3</button>
+      <button class="qopt" onclick="qa(this,true,'r7')">2</button>
+      <button class="qopt" onclick="qa(this,false,'r7')">1</button>
+      <button class="qopt" onclick="qa(this,false,'r7')">0</button>
+    </div>
+    <div class="qfb" id="r7">✅ x = -y-z → vecteur général = y(-1,1,0) + z(-1,0,1). Deux vecteurs libres → dim = 2. Règle : une équation linéaire dans ℝ³ → dim = 3-1 = 2.</div>
+  </div>
+
+  <!-- Q8 -->
+
+  <div class="card" data-answered="false">
+    <div class="card-accent"></div>
+    <div class="quiz-q-text">8. Pour que A+B soit défini, il faut que…</div>
+    <div class="quiz-options">
+      <button class="qopt" onclick="qa(this,false,'r8')">det(A) = det(B)</button>
+      <button class="qopt" onclick="qa(this,true,'r8')">A et B aient le même format (même n et p)</button>
+      <button class="qopt" onclick="qa(this,false,'r8')">AB = BA</button>
+      <button class="qopt" onclick="qa(this,false,'r8')">A et B soient carrées</button>
+    </div>
+    <div class="qfb" id="r8">✅ L'addition matricielle n'existe que si A et B ont exactement les mêmes dimensions n×p. On additionne alors terme à terme.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════ FICHES ══════════════════════ -->
+
+<div id="fiches" class="section">
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <span class="card-tag">Fiche Éclair</span>
+    <h2>Tout en un coup d'œil</h2>
+
+```
+<div class="divider">Familles</div>
+<div class="two-col">
+  <div>
+    <p style="font-size:0.78rem;font-weight:600;color:var(--deep);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Libre</p>
+    <p>α₁u₁+...+αₙuₙ = 0 ⟹ tous αᵢ = 0<br>Test : système homogène → sol. triviale seule<br>Raccourci : det ≠ 0 si n vecteurs dans ℝⁿ</p>
+  </div>
+  <div>
+    <p style="font-size:0.78rem;font-weight:600;color:var(--deep);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Génératrice</p>
+    <p>∀v ∈ E, v = combo linéaire des uᵢ<br>Test : système quelconque → toujours sol.<br>Raccourci : det ≠ 0 si n vecteurs dans ℝⁿ</p>
+  </div>
+</div>
+
+<div class="formula" style="margin-top:10px;">BASE = LIBRE + GÉNÉRATRICE
+```
+
+Si dim(E)=n et card(famille)=n : libre ⟺ BASE ⟺ génératrice</div>
+
+```
+<div class="divider">Matrices</div>
+<div class="formula gold">Produit : (n,p)×(p,s) = (n,s)    cᵢⱼ = Σₖ aᵢₖbₖⱼ
+```
+
+AB ≠ BA en général  |  (AB)ᵀ = BᵀAᵀ  |  (AB)⁻¹ = B⁻¹A⁻¹</div>
+
+```
+<div class="divider">Déterminants</div>
+<div class="formula mist">2×2 : ad-bc
+```
+
+3×3 : Sarrus   (↘ + , ↗ −)
+Triangulaire : produit diagonale
+det(AB) = det(A)·det(B)   |   det(Aᵀ) = det(A)
+A inversible ⟺ det(A) ≠ 0</div>
+
+```
+<div class="divider">Systèmes</div>
+<div class="formula">0 = b (b≠0) → incompatible  ❌
+```
+
+Pas de variable libre → 1 solution  ✅
+Variables libres → ∞ solutions  ♾
+Opérations Gauss : échange, ×scalaire, +multiple</div>
+
+  </div>
+
+  <div class="card">
+    <div class="card-accent gold"></div>
+    <span class="card-tag">Pièges classiques</span>
+    <h2>Erreurs à éviter absolument</h2>
+
+```
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+  <div class="alert alert-warn">⚠️ Toujours noter les opérations de ligne (Lᵢ ← ...) lors du pivot !</div>
+  <div class="alert alert-warn">⚠️ (AB)⁻¹ = B⁻¹A⁻¹ et (AB)ᵀ = BᵀAᵀ : <strong>l'ordre s'inverse</strong> !</div>
+  <div class="alert alert-warn">⚠️ Sarrus ne marche QUE pour les matrices 3×3</div>
+  <div class="alert alert-warn">⚠️ dim(ℝₙ[X]) = n+1, pas n ! (vecteurs 1, X, ..., Xⁿ → n+1 éléments)</div>
+  <div class="alert alert-warn">⚠️ La réunion F∪G de deux s.e.v. n'est pas un s.e.v. (l'intersection F∩G si ✓)</div>
+  <div class="alert alert-warn">⚠️ AB ≠ BA en général → (A+B)² ≠ A²+2AB+B² sauf si AB=BA</div>
+  <div class="alert alert-warn">⚠️ p < n vecteurs dans dim n n'implique PAS que la famille est libre</div>
+  <div class="alert alert-warn">⚠️ Matrice carrée ≠ matrice inversible (il faut det ≠ 0 en plus)</div>
+</div>
+```
+
+  </div>
+
+  <div class="card">
+    <div class="card-accent mist"></div>
+    <span class="card-tag">Ce que le prof demande</span>
+    <h2>Types d'exercices du contrôle</h2>
+
+```
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+  <span class="fiche-pill">Pivot de Gauss</span>
+  <span class="fiche-pill">Système avec paramètre</span>
+  <span class="fiche-pill">Produit matriciel</span>
+  <span class="fiche-pill">Matrice inversible ?</span>
+  <span class="fiche-pill">Calculer A⁻¹</span>
+  <span class="fiche-pill">Déterminant 2×2 et 3×3</span>
+  <span class="fiche-pill">Famille libre / liée</span>
+  <span class="fiche-pill">Famille génératrice ?</span>
+  <span class="fiche-pill">Base d'un s.e.v.</span>
+  <span class="fiche-pill">Dimension</span>
+  <span class="fiche-pill">Vrai ou Faux avec justification</span>
+  <span class="fiche-pill">Polynôme annulateur → A⁻¹</span>
+  <span class="fiche-pill">Puissance Aⁿ</span>
+  <span class="fiche-pill">Compléter en base</span>
+</div>
+```
+
+  </div>
+
+</div>
+</main>
+
+<script>
+// ── TABS ──
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  filterChap('all');
+}
+
+// ── CHAPTERS FILTER ──
+function filterChap(chap) {
+  document.querySelectorAll('.chap-btn').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.querySelectorAll('.card[data-chap]').forEach(c => {
+    c.style.display = (chap === 'all' || c.dataset.chap === chap) ? '' : 'none';
+  });
+}
+
+// ── ACCORDION ──
+function toggleAcc(head) {
+  const body = head.nextElementSibling;
+  const chev = head.querySelector('.chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+// ── QUIZ ──
+let ok = 0, tot = 0;
+function qa(btn, correct, rid) {
+  const card = btn.closest('.card');
+  if (card.dataset.answered === 'true') return;
+  card.dataset.answered = 'true';
+  tot++;
+  const fb = document.getElementById(rid);
+  card.querySelectorAll('.qopt').forEach(o => o.disabled = true);
+  if (correct) {
+    btn.classList.add('correct'); ok++;
+    fb.classList.add('show','ok');
+    fb.textContent = '✅ ' + fb.textContent.replace(/^✅\s*/,'');
+  } else {
+    btn.classList.add('wrong');
+    fb.classList.add('show','ko');
+    fb.textContent = '❌ ' + fb.textContent.replace(/^✅\s*/,'');
+    card.querySelectorAll('.qopt').forEach(o => {
+      if (o.getAttribute('onclick').includes('true')) o.classList.add('correct');
+    });
+  }
+  document.getElementById('qok').textContent = ok;
+  document.getElementById('qtot').textContent = tot;
+}
+</script>
+
+</body>
+</html>
